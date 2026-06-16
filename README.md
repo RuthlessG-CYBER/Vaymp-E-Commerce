@@ -1,50 +1,132 @@
-# Welcome to your Expo app 👋
+# Vaymp E-Commerce
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Vaymp E-Commerce is a mobile-first shopping app built with Expo and React Native. It fetches product data from the Fake Store API and provides a clean catalog flow with sorting, filtering, bag management, and persisted local state.
 
-## Get started
 
-1. Install dependencies
+## Tech Stack
 
-   ```bash
-   npm install
-   ```
+- Expo
+- React Native
+- Expo Router
+- TypeScript
+- Redux Toolkit
+- Redux Persist
+- NativeWind
+- Axios
 
-2. Start the app
+## Prerequisites
 
-   ```bash
-   npx expo start
-   ```
+Before running the project, install the following on your system:
 
-In the output, you'll find options to open the app in a
+- Node.js LTS
+- npm
+- Expo Go on your Android/iPhone, or
+- Android Studio / Xcode Simulator for emulator-based testing
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Getting Started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Clone the repository
 
 ```bash
-npm run reset-project
+git clone <your-repository-url>
+cd Vaymp-E-Commerce
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Install dependencies
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3. Create the environment file
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Create a `.env` file in the project root and add:
 
-## Join the community
+```env
+EXPO_PUBLIC_ENV_URL=https://fakestoreapi.com
+```
 
-Join our community of developers creating universal apps.
+This app reads the product API base URL from `EXPO_PUBLIC_ENV_URL`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 4. Start the development server
+
+```bash
+npx expo start
+```
+
+## How to Run on Your System
+
+### Android device
+
+1. Install Expo Go from the Play Store.
+2. Run `npx expo start`.
+3. Scan the QR code shown in the terminal or browser.
+
+### Android emulator
+
+1. Open Android Studio and start an emulator.
+2. Run:
+
+```bash
+npx expo run:android
+```
+
+
+## Project Structure
+
+```text
+Vaymp-E-Commerce/
+├── app/                    # Expo Router screens
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   └── bag.tsx
+├── src/
+│   ├── api/                # API integration
+│   ├── components/         # UI components and modals
+│   ├── redux/              # Store, slices, selectors, hooks
+│   ├── types/              # TypeScript models
+│   └── utils/              # Filtering and pricing helpers
+├── assets/                 # App images and branding assets
+├── global.css              # NativeWind global styles
+├── app.json                # Expo app configuration
+├── package.json
+└── README.md
+```
+
+## API Configuration
+
+The product list is loaded from:
+
+```text
+https://fakestoreapi.com/products
+```
+
+The base URL is configured through:
+
+```env
+EXPO_PUBLIC_ENV_URL
+```
+
+## Troubleshooting
+
+### Metro or dependency issues
+
+If the app fails to start, try:
+
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Environment variable not loading
+
+Make sure:
+
+- the file is named `.env`
+- `EXPO_PUBLIC_ENV_URL` is spelled exactly
+- you restart Expo after changing environment variables
+
+
+## License
+
+This project is for learning and development purposes unless you define a separate license for it.
